@@ -4,91 +4,203 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小野二郎 | 自己紹介</title>
+  <meta name="description" content="会社員・小野二郎の自己紹介ページ。好きなことはストレッチとウクレレ。AIコンサルタントを目指しています。">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="小野二郎 | 自己紹介">
+  <meta property="og:description" content="会社員から、AIコンサルタントへ。">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='none' stroke='%23d9482b' stroke-width='5'/%3E%3Ctext x='32' y='44' font-size='32' font-family='serif' font-weight='800' text-anchor='middle' fill='%23d9482b'%3E二%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --paper: #f4efe6;
+      --ink: #1c1a17;
+      --muted: #645c50;
+      --accent: #d9482b;
+      --line: #d8cfbf;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--accent); color: #fff; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: 0.35; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.33 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
-      color: #1f2937;
+      font-feature-settings: "palt";
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Zen Kaku Gothic New", sans-serif;
+      line-height: 1.9;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      line-height: 1.8;
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(217, 72, 43, 0.08) 0, transparent 40%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(0,0,0,0.025) 31px 32px);
     }
-    .card {
-      background: #ffffff;
-      max-width: 560px;
-      width: 100%;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      padding: 48px 40px;
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 32px 48px;
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 48px;
+    }
+    .mono {
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Hero */
+    header { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
+      border-bottom: 1px solid var(--ink); padding-bottom: 32px; }
+    h1 {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-top: 16px;
+      animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+    }
+    h1 .dot { color: var(--accent); }
+    .romaji { margin-top: 12px; animation: rise 0.9s 0.15s cubic-bezier(.2,.7,.2,1) both; }
+    .seal {
+      width: 88px; height: 88px;
+      border: 3px solid var(--accent);
+      color: var(--accent);
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      display: grid; place-items: center;
       text-align: center;
+      transform: rotate(-6deg);
+      border-radius: 6px;
+      animation: stamp 0.5s 0.6s ease-out both;
     }
-    .avatar {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #34d399);
-      color: #fff;
-      font-size: 40px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    /* Main column */
+    main { display: flex; flex-direction: column; gap: 56px; }
+    .row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: baseline;
+      animation: rise 0.8s cubic-bezier(.2,.7,.2,1) both; }
+    .row:nth-child(1) { animation-delay: 0.3s; }
+    .row:nth-child(2) { animation-delay: 0.45s; }
+    .row:nth-child(3) { animation-delay: 0.6s; }
+    .value { font-size: 1.5rem; font-weight: 700; }
+
+    .likes { list-style: none; display: grid; gap: 16px; }
+    .likes li {
+      display: flex; align-items: center; gap: 20px;
+      padding: 18px 22px;
+      background: #fffaf2;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: transform .25s ease, box-shadow .25s ease;
     }
-    h1 { font-size: 2rem; letter-spacing: 0.1em; }
-    .job { color: #6b7280; margin-top: 4px; }
-    section { margin-top: 32px; text-align: left; }
-    h2 {
-      font-size: 1rem;
-      color: #0284c7;
-      border-bottom: 2px solid #e0f2fe;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
+    .likes li:hover { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--ink); }
+    .likes svg { flex: none; width: 40px; height: 40px; stroke: var(--ink); fill: none; stroke-width: 1.6;
+      stroke-linecap: round; stroke-linejoin: round; }
+    .likes .name { font-size: 1.25rem; font-weight: 700; }
+    .likes .sub { font-size: 0.85rem; color: var(--muted); }
+
+    .message {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+      line-height: 1.5;
+      position: relative;
     }
-    .tags { display: flex; gap: 10px; flex-wrap: wrap; }
-    .tag {
-      background: #f0fdf4;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-size: 0.95rem;
+    .message mark {
+      background: linear-gradient(transparent 62%, rgba(217,72,43,0.28) 62%);
+      color: inherit;
     }
-    blockquote {
-      background: #f8fafc;
-      border-left: 4px solid #38bdf8;
-      padding: 16px 20px;
-      font-size: 1.15rem;
-      font-weight: bold;
-      border-radius: 0 8px 8px 0;
+
+    /* Vertical side text */
+    aside {
+      writing-mode: vertical-rl;
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.5em;
+      color: var(--muted);
+      justify-self: end;
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
     }
-    footer { margin-top: 36px; font-size: 0.8rem; color: #9ca3af; }
+    aside b { color: var(--accent); font-weight: 800; }
+
+    footer { grid-column: 1 / -1; display: flex; justify-content: space-between;
+      border-top: 1px solid var(--line); padding-top: 20px; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes stamp { from { opacity: 0; transform: rotate(-6deg) scale(1.8); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+    @media (max-width: 680px) {
+      .wrap { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; }
+      aside { display: none; }
+      .row { grid-template-columns: 1fr; gap: 8px; }
+      .seal { width: 68px; height: 68px; font-size: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar">二</div>
-    <h1>小野 二郎</h1>
-    <p class="job">会社員</p>
-
-    <section>
-      <h2>好きなこと</h2>
-      <div class="tags">
-        <span class="tag">🧘 ストレッチ</span>
-        <span class="tag">🎸 ウクレレ</span>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="mono">Self Introduction — No.01</p>
+        <h1>小野<br>二郎<span class="dot">.</span></h1>
+        <p class="mono romaji">Jiro Ono</p>
       </div>
-    </section>
+      <div class="seal" aria-hidden="true">小野<br>之印</div>
+    </header>
 
-    <section>
-      <h2>ひとこと</h2>
-      <blockquote>「AIコンサルタントになりたい」</blockquote>
-    </section>
+    <main>
+      <section class="row">
+        <p class="mono">01 / Job</p>
+        <p class="value">会社員</p>
+      </section>
 
-    <footer>&copy; 2026 小野二郎</footer>
-  </main>
+      <section class="row">
+        <p class="mono">02 / Likes</p>
+        <ul class="likes">
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="7" r="3.5"/>
+              <path d="M20 11 L20 24 M20 15 L8 8 M20 15 L32 8 M20 24 L11 35 M20 24 L29 35"/>
+            </svg>
+            <div><p class="name">ストレッチ</p><p class="sub">からだをほぐして、毎日を整える</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 16 C15 16 14 20 15.5 23 C12 25 11.5 30 13.5 33 C15.5 36.5 24.5 36.5 26.5 33 C28.5 30 28 25 24.5 23 C26 20 25 16 20 16 Z"/>
+              <circle cx="20" cy="26.5" r="2.2"/>
+              <path d="M18.5 16.2 L18.5 6 M21.5 16.2 L21.5 6 M17 3 L23 3 L23 6 L17 6 Z M17 32 L23 32"/>
+            </svg>
+            <div><p class="name">ウクレレ</p><p class="sub">ゆるやかな音色でリラックス</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="row">
+        <p class="mono">03 / Message</p>
+        <p class="message">「<mark>AIコンサルタント</mark>に<br>なりたい」</p>
+      </section>
+    </main>
+
+    <aside>会社員から、<b>ＡＩ</b>コンサルタントへ。</aside>
+
+    <footer>
+      <span class="mono">&copy; 2026 Jiro Ono</span>
+      <span class="mono">Thanks for visiting</span>
+    </footer>
+  </div>
 </body>
 </html>
